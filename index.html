@@ -111,7 +111,6 @@ layout: default
       <ul class="contact-list">
         <li>LinkedIn: <a href="{{ me.contact.linkedin }}">{{ me.contact.linkedin | remove: "https://" | remove: "www." | remove_last: "/" }}</a></li>
         <li>GitHub: <a href="{{ me.contact.github }}">{{ me.contact.github | remove: "https://" }}</a></li>
-        <li>Location: {% include text.html t=me.contact.location inline=true %}</li>
       </ul>
     </div>
   </div></section>
