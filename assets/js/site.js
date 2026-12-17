@@ -123,24 +123,3 @@
     }
   }
 }
-
-// Contact form: send with fetch so the visitor stays on the page
-(function () {
-  var f = document.getElementById('contact-form');
-  if (!f) return;
-  var st = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (f.botcheck && f.botcheck.checked) return;
-    btn.disabled = true; st.className = 'form-status'; st.textContent = 'Sending…';
-    fetch(f.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
-      .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
-      .then(function (ok) {
-        st.className = 'form-status ' + (ok ? 'ok' : 'err');
-        st.textContent = ok ? f.dataset.ok : f.dataset.err;
-        if (ok) f.reset();
-      })
-      .catch(function () { st.className = 'form-status err'; st.textContent = f.dataset.err; })
-      .then(function () { btn.disabled = false; });
-  });
-})();

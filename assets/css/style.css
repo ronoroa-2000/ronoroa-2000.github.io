@@ -299,16 +299,3 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .about-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 10px; }
 .about-facts dt { color: var(--muted); } .about-facts dd { margin: 0; }
 @media (max-width: 760px) { .nav a[href$="#certifications"] { display: none; } }
-
-/* Contact form */
-.form-intro { margin: 0 0 14px; }
-.contact-form { display: grid; gap: 12px; margin: 0 0 24px; }
-.contact-form label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted, #aab); }
-.contact-form input, .contact-form textarea { font: inherit; color: inherit; background: rgba(10,12,16,.92); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
-.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--b1); outline-offset: 1px; }
-.contact-form button { justify-self: start; cursor: pointer; background: var(--b1); font-family: inherit; }
-.contact-form button[disabled] { opacity: .6; cursor: wait; }
-.contact-form .hp { display: none; }
-.form-status { margin: 0; min-height: 1.4em; }
-.form-status.ok { color: #6ee7a0; } .form-status.err { color: #f87171; }
-@media print { .contact-form, .form-intro { display: none; } }
