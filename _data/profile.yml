@@ -67,7 +67,12 @@ about:
 
 contact:
   heading: Contact
-  email: vighneshdeshmukh66@gmail.com
+  # Contact form (Web3Forms). Paste your access key from web3forms.com below.
+  # Messages are sent to the email you gave Web3Forms; it never appears on the site.
+  form_key: ""
+  form_intro: Want to talk about a role or a project? Send me a message and I'll get back to you.
+  form_success: Thanks, your message was sent. I'll get back to you soon.
+  form_error: Sorry, the message could not be sent. Please try again or reach me on LinkedIn.
   linkedin: https://www.linkedin.com/in/vighneshdes2211/
   github: https://github.com/ronoroa-2000
   location: Schmalkalden, Germany

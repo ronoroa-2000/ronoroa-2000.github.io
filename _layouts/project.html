@@ -7,7 +7,7 @@ layout: default
 {%- for x in all -%}{%- if x.slug == p.slug -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign num = i | plus: 1 | prepend: "0" | slice: -2, 2 -%}
 <main class="wrap">
-  <div class="print-head print-only"><span><b>{{ me.name }}</b> · Project {{ num }}</span><span>{{ site.url | remove: "https://" }}/projects/{{ p.slug }}.html · {{ me.contact.email }}</span></div>
+  <div class="print-head print-only"><span><b>{{ me.name }}</b> · Project {{ num }}</span><span>{{ site.url | remove: "https://" }}/projects/{{ p.slug }}.html · {{ me.contact.linkedin | remove: "https://" | remove: "www." | remove_last: "/" }}</span></div>
   <div class="project-hero">
     <a class="back" href="{{ '/#projects' | relative_url }}">← All projects</a>
     <h1>{% include text.html t=p.title inline=true %}</h1>
