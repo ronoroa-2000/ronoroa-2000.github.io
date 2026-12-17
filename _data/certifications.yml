@@ -1,0 +1,79 @@
+# ============================================================
+#  YOUR CERTIFICATES. One block per certificate, shown in order.
+#  - image:  picture of the certificate, in assets/img/
+#  - link:   the certificate PDF, in assets/certs/ ("View certificate")
+#  - verify: optional public link to check it (Udemy, DOI ...)
+#  Text in [[double brackets]] is highlighted yellow as a reminder.
+# ============================================================
+
+- title: "European Rover Challenge 2026: SpaceCert"
+  issuer: European Space Foundation
+  date: "September 2026"
+  note: "Team HSM Aries. Certified modules: Senior Software Engineer, Senior Navigation Engineer, Mid Robotics Engineer, Leader of RF/Communication Subsystem, Head of Communication."
+  image: certs/erc-2026.jpg
+  link: certs/erc-2026.pdf
+
+- title: "Certificate of Publication: Types, Advantages and Components of Hotends"
+  issuer: IRJIET (research journal)
+  date: "May 2023"
+  note: "Vol. 7, Issue 5, pp. 292–296."
+  image: certs/irjiet-publication.jpg
+  link: certs/irjiet-publication.pdf
+  verify: "https://doi.org/10.47001/IRJIET/2023.705040"
+
+- title: "Self Driving and ROS 2: Learn by Doing! Odometry & Control"
+  issuer: Udemy
+  date: "July 2026"
+  note: "29 hours"
+  image: certs/udemy-self-driving-ros2.jpg
+  link: certs/udemy-self-driving-ros2.pdf
+  verify: "https://ude.my/UC-d0f1d791-32ff-4590-a931-08a2bb9dba10"
+
+- title: "ROS 2 Nav2 (Navigation 2 Stack) with SLAM and Navigation"
+  issuer: Udemy
+  date: "July 2026"
+  note: "6 hours"
+  image: certs/udemy-ros2-nav2.jpg
+  link: certs/udemy-ros2-nav2.pdf
+  verify: "https://ude.my/UC-c7d08874-4492-415f-96f6-4d49a789db21"
+
+- title: "ROS 2 for Beginners Level 2: TF, URDF, RViz, Gazebo"
+  issuer: Udemy
+  date: "March 2026"
+  note: "14 hours"
+  image: certs/udemy-ros2-beginners-level2.jpg
+  link: certs/udemy-ros2-beginners-level2.pdf
+  verify: "https://ude.my/UC-bcd532b0-440b-44c4-8326-47dbc090ec46"
+
+- title: "ROS 2 for Beginners (ROS Jazzy, 2026)"
+  issuer: Udemy
+  date: "January 2026"
+  note: "13 hours"
+  image: certs/udemy-ros2-beginners.jpg
+  link: certs/udemy-ros2-beginners.pdf
+  verify: "https://ude.my/UC-42214f60-48bb-4944-8144-ae3096c50acc"
+
+- title: "telc Deutsch B1 (German, CEFR level B1)"
+  issuer: telc language tests
+  date: "January 2026"
+  note: "211.5 / 300 points (Befriedigend). Exam taken December 2025."
+  image: certs/telc-deutsch-b1.jpg
+  link: certs/telc-deutsch-b1.pdf
+
+- title: "Image Processing Onramp"
+  issuer: MathWorks (MATLAB)
+  date: "May 2025"
+  image: certs/matlab-image-processing-onramp.jpg
+  link: certs/matlab-image-processing-onramp.pdf
+
+- title: "MATLAB Fundamentals"
+  issuer: MathWorks (MATLAB)
+  date: "November 2024"
+  image: certs/matlab-fundamentals.jpg
+  link: certs/matlab-fundamentals.pdf
+
+- title: "MATLAB Onramp"
+  issuer: MathWorks (MATLAB)
+  date: "January 2022"
+  image: certs/matlab-onramp.jpg
+  link: certs/matlab-onramp.pdf

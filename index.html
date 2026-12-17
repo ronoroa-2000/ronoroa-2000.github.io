@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{%- assign me = site.data.profile -%}
+<canvas id="blocks" aria-hidden="true"></canvas>
+<main>
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">{{ me.hero.eyebrow }}</p>
+    <h1>{{ me.hero.headline }}</h1>
+    <p class="lead">{% include text.html t=me.hero.lead inline=true %}</p>
+    <a class="btn primary block" href="#projects">{{ me.hero.primary_button }}</a>
+    {%- assign cv_path = '/' | append: me.hero.cv_file -%}
+    {%- assign cv_found = site.static_files | where: "path", cv_path | first -%}
+    {%- if cv_found %}
+    <a class="btn" href="{{ me.hero.cv_file | relative_url }}">{{ me.hero.cv_button }}</a>
+    {%- endif %}
+    <div class="skills">{% for s in me.skills %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="divider"><i class="block" style="--c:var(--b1)"></i><i class="block" style="--c:var(--b2)"></i><i class="block" style="--c:var(--b3)"></i><i class="block" style="--c:var(--b4)"></i><i class="block" style="--c:var(--b5)"></i></div>
+    <h2>{{ me.projects_section.heading }}</h2>
+    <p class="section-sub">{% include text.html t=me.projects_section.intro inline=true %}</p>
+
+    <div class="lab" id="lab">
+      <canvas class="lab-canvas" aria-hidden="true"></canvas>
+
+      <div class="lab-top">
+      <p class="shelf-hint">Click a book to load that project into the TV.</p>
+      <div class="shelf" aria-label="Project shelf">
+        <div class="shelf-row">
+        {%- for p in site.data.projects %}
+          <button class="spine" type="button" data-slug="{{ p.slug }}" style="--c:var(--b{{ forloop.index0 | modulo: 5 | plus: 1 }});--w:{{ forloop.index0 | modulo: 3 | times: 14 | plus: 222 }}px">
+            <span>{{ p.short_title | default: p.title }}</span>
+          </button>
+        {%- endfor %}
+        </div>
+      </div>
+      <div class="arm-zone"><div class="pedestal"></div></div>
+      </div>
+
+      <div class="tv" aria-live="polite">
+        <div class="tv-slot"></div>
+        <div class="tv-body">
+          <div class="tv-screen">
+            <div class="tv-off"><span>NO SIGNAL</span><small>Pick a project from the shelf</small></div>
+            {%- for p in site.data.projects %}
+            <article class="tv-show" data-slug="{{ p.slug }}" hidden>
+              <p class="tv-ch">CH {{ forloop.index | prepend: "0" | slice: -2, 2 }}</p>
+              <h3>{% include text.html t=p.title inline=true %}</h3>
+              <p class="tv-sum">{% include text.html t=p.summary inline=true %}</p>
+              <div class="tv-grid">
+                <div>
+                  {%- if p.hero.image %}<img src="{{ '/assets/img/' | append: p.hero.image | relative_url }}" alt="" loading="lazy">{% endif %}
+                  <div class="tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+                </div>
+                <div>
+                  <dl class="tv-facts">{% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd>{% include text.html t=f.value inline=true %}</dd></div>{% endfor %}</dl>
+                  {%- if p.results and p.results.size > 0 %}
+                  <ul class="tv-results">{% for r in p.results %}<li><b>{% include text.html t=r.value inline=true %}</b> {% include text.html t=r.label inline=true %}</li>{% endfor %}</ul>
+                  {%- endif %}
+                </div>
+              </div>
+              <div class="tv-actions">
+                <a class="btn primary block" href="{{ '/projects/' | append: p.slug | append: '.html' | relative_url }}">Open full project</a>
+                <button class="btn tv-eject" type="button">Eject</button>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+          <div class="tv-side"><i class="knob"></i><i class="knob small"></i><span class="tv-led"></span><span class="tv-grille"></span></div>
+        </div>
+        <div class="tv-feet"><i></i><i></i></div>
+      </div>
+      <p class="credit">Robot arm: <a href="https://github.com/Seeed-Projects/reBot-DevArm">reBot-DevArm</a> by Seeed Studio, used under <a href="{{ '/assets/arm/NOTICE.md' | relative_url }}">CERN-OHL-W-2.0</a></p>
+    </div>
+
+    <p class="all-links">All project pages:
+    {%- for p in site.data.projects %} <a href="{{ '/projects/' | append: p.slug | append: '.html' | relative_url }}">{{ p.short_title | default: p.title }}</a>{% unless forloop.last %} ·{% endunless %}{% endfor %}</p>
+  </div></section>
+
+  <section id="certifications"><div class="wrap">
+    <div class="divider"><i class="block" style="--c:var(--b1)"></i><i class="block" style="--c:var(--b2)"></i><i class="block" style="--c:var(--b3)"></i><i class="block" style="--c:var(--b4)"></i><i class="block" style="--c:var(--b5)"></i></div>
+    <h2>{{ me.certifications_section.heading }}</h2>
+    <p class="section-sub">{% include text.html t=me.certifications_section.intro inline=true %}</p>
+    <div class="certs">
+    {%- for c in site.data.certifications %}
+      <article class="cert drop" style="--d:{{ forloop.index0 | times: 0.1 }}s">
+        {%- if c.image and c.image != "" %}<img src="{{ '/assets/img/' | append: c.image | relative_url }}" alt="Certificate: {{ c.title | strip_html | remove: '[[' | remove: ']]' | escape }}" loading="lazy">{% else %}<div class="cert-ph"><span>{{ c.issuer }}</span></div>{% endif %}
+        <div class="cert-body">
+          <p class="cert-issuer">{{ c.issuer }}</p>
+          <h3>{% include text.html t=c.title inline=true %}</h3>
+          <p class="cert-date">{% include text.html t=c.date inline=true %}</p>
+          {%- if c.note %}<p class="cert-note">{{ c.note }}</p>{% endif %}
+          <p class="cert-links">{%- if c.link and c.link != "" %}<a href="{% if c.link contains '://' %}{{ c.link }}{% else %}{{ '/assets/' | append: c.link | relative_url }}{% endif %}" target="_blank" rel="noopener">View certificate</a>{% endif %}{%- if c.verify and c.verify != "" %}<a href="{{ c.verify }}" target="_blank" rel="noopener">Verify</a>{% endif %}</p>
+        </div>
+      </article>
+    {%- endfor %}
+    </div>
+  </div></section>
+
+  <section id="about" class="about"><div class="wrap two-col">
+    <div>
+      <div class="divider"><i class="block" style="--c:var(--b1)"></i><i class="block" style="--c:var(--b2)"></i><i class="block" style="--c:var(--b3)"></i><i class="block" style="--c:var(--b4)"></i><i class="block" style="--c:var(--b5)"></i></div>
+      <h2>{{ me.about.heading }}</h2>
+      <div class="about-text">{% include text.html t=me.about.text %}</div>
+      <dl class="about-facts">{% for f in me.about.facts %}<div><dt>{{ f.label }}</dt><dd>{% include text.html t=f.value inline=true %}</dd></div>{% endfor %}</dl>
+    </div>
+    <div id="contact">
+      <h2>{{ me.contact.heading }}</h2>
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:{{ me.contact.email }}">{{ me.contact.email }}</a></li>
+        <li>LinkedIn: <a href="{{ me.contact.linkedin }}">{{ me.contact.linkedin | remove: "https://" | remove: "www." | remove_last: "/" }}</a></li>
+        <li>GitHub: <a href="{{ me.contact.github }}">{{ me.contact.github | remove: "https://" }}</a></li>
+        <li>Location: {% include text.html t=me.contact.location inline=true %}</li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+<script type="importmap">{ "imports": { "three": "{{ '/assets/vendor/three.module.min.js' | relative_url }}" } }</script>
+<script type="module" src="{{ '/assets/js/lab.js' | relative_url }}"></script>

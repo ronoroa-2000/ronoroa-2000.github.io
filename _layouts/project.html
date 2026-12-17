@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign me = site.data.profile -%}
+{%- assign p = site.data.projects | where: "slug", page.slug | first -%}
+{%- assign all = site.data.projects -%}
+{%- for x in all -%}{%- if x.slug == p.slug -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign num = i | plus: 1 | prepend: "0" | slice: -2, 2 -%}
+<main class="wrap">
+  <div class="print-head print-only"><span><b>{{ me.name }}</b> · Project {{ num }}</span><span>{{ site.url | remove: "https://" }}/projects/{{ p.slug }}.html · {{ me.contact.email }}</span></div>
+  <div class="project-hero">
+    <a class="back" href="{{ '/#projects' | relative_url }}">← All projects</a>
+    <h1>{% include text.html t=p.title inline=true %}</h1>
+    <p class="summary">{% include text.html t=p.summary inline=true %}</p>
+    <div class="skills">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <div class="facts">{% for f in p.facts %}<div class="fact drop" style="--d:{{ forloop.index0 | times: 0.08 }}s"><div class="k">{{ f.label }}</div><div class="v">{% include text.html t=f.value inline=true %}</div></div>{% endfor %}</div>
+  </div>
+
+  {%- if p.hero.video %}
+  <figure class="hero-media"><video class="no-print" src="{{ '/assets/img/' | append: p.hero.video | relative_url }}" poster="{{ '/assets/img/' | append: p.hero.image | relative_url }}" autoplay muted loop playsinline controls></video><img class="print-only" src="{{ '/assets/img/' | append: p.hero.image | relative_url }}" alt="{{ p.hero.caption | escape }}"><figcaption>{{ p.hero.caption }}</figcaption></figure>
+  {%- elsif p.hero.image %}
+  <figure class="hero-media"><img src="{{ '/assets/img/' | append: p.hero.image | relative_url }}" alt="{{ p.hero.caption | escape }}"><figcaption>{{ p.hero.caption }}</figcaption></figure>
+  {%- else %}
+  <div class="media">Main photo or video of the project goes here<br>(add it to assets/img/ and set "hero" in _data/projects.yml)</div>
+  {%- endif %}
+  {%- if p.hero2.video %}
+  <figure class="hero-media wide"><video class="no-print" src="{{ '/assets/img/' | append: p.hero2.video | relative_url }}" poster="{{ '/assets/img/' | append: p.hero2.image | relative_url }}" autoplay muted loop playsinline controls preload="metadata"></video><img class="print-only" src="{{ '/assets/img/' | append: p.hero2.image | relative_url }}" alt="{{ p.hero2.caption | escape }}"><figcaption>{{ p.hero2.caption }}</figcaption></figure>
+  {%- elsif p.hero2.image %}
+  <figure class="hero-media wide"><img src="{{ '/assets/img/' | append: p.hero2.image | relative_url }}" alt="{{ p.hero2.caption | escape }}"><figcaption>{{ p.hero2.caption }}</figcaption></figure>
+  {%- endif %}
+
+  <div class="content">
+    <h2>The problem</h2>
+    {% include text.html t=p.problem %}
+
+    <h2>What I did</h2>
+    {% for w in p.work %}<h3>{{ w.title }}</h3>
+    {% include text.html t=w.text %}
+    {% endfor %}
+
+    <h2>Results</h2>
+    {%- if p.results and p.results.size > 0 %}
+    <div class="results">{% for r in p.results %}<div class="result drop" style="--d:{{ forloop.index0 | times: 0.1 }}s"><div class="big">{% include text.html t=r.value inline=true %}</div><div class="small">{% include text.html t=r.label inline=true %}</div></div>{% endfor %}</div>
+    {%- endif %}
+    {%- if p.results_text %}{% include text.html t=p.results_text %}{% endif %}
+
+    <h2>What I learned</h2>
+    {% include text.html t=p.learned %}
+
+    {%- if p.gallery and p.gallery.size > 0 %}
+    <div class="gallery">{% for g in p.gallery %}<figure>{% if g.video %}<video class="no-print" src="{{ '/assets/img/' | append: g.video | relative_url }}" poster="{{ '/assets/img/' | append: g.image | relative_url }}" autoplay muted loop playsinline controls preload="metadata"></video><img class="print-only" src="{{ '/assets/img/' | append: g.image | relative_url }}" alt="{{ g.caption | escape }}">{% else %}<img src="{{ '/assets/img/' | append: g.image | relative_url }}" alt="{{ g.caption | escape }}">{% endif %}<figcaption>{{ g.caption }}</figcaption></figure>{% endfor %}</div>
+    {%- endif %}
+
+    {%- if p.code and p.code.size > 0 %}
+    <h2>Code</h2>
+    <ul class="code-links">{% for c in p.code %}<li><a href="{{ c.url }}">{{ c.name }}</a> <span class="print-url">{{ c.url | remove: "https://" }}</span></li>{% endfor %}</ul>
+    {%- endif %}
+  </div>
+
+  {%- assign prev_i = i | minus: 1 -%}{%- assign next_i = i | plus: 1 -%}
+  <div class="next">
+    {% if i > 0 %}{% assign q = all[prev_i] %}<a href="{{ '/projects/' | append: q.slug | append: '.html' | relative_url }}">← {{ q.title | smartify }}</a>{% else %}<a href="{{ '/#projects' | relative_url }}">← All projects</a>{% endif %}
+    {% if next_i < all.size %}{% assign q = all[next_i] %}<a href="{{ '/projects/' | append: q.slug | append: '.html' | relative_url }}">{{ q.title | smartify }} →</a>{% else %}<a href="{{ '/#projects' | relative_url }}">All projects →</a>{% endif %}
+  </div>
+</main>

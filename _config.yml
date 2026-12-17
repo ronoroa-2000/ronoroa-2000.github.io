@@ -1,0 +1,5 @@
+# Site settings. Your text content lives in _data/profile.yml and _data/projects.yml
+title: Vighnesh Deshmukh | Robotics Portfolio
+url: https://ronoroa-2000.github.io
+markdown: kramdown
+exclude: [README.md]

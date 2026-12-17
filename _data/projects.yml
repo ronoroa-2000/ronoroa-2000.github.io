@@ -1,0 +1,463 @@
+# ============================================================
+#  YOUR PROJECTS. One block per project, shown in this order.
+#  - Edit any text after the colons. Keep the indentation.
+#  - Text in [[double brackets]] is highlighted yellow as a
+#    reminder to fill it in. Remove the brackets when done.
+#  - Multi-line text goes after ">-" , indented one level more.
+#  - Images go in assets/img/ ; write just the file name here.
+#  - To add a project: copy a block, give it a new "slug",
+#    and copy projects/mars-rover.html to projects/<slug>.html
+#    (change the slug line inside it).
+# ============================================================
+
+- slug: mars-rover
+  short_title: Mars Rover          # name on the book spine
+  title: "Mars Rover: 3D Localization and Autonomous Navigation"
+  card_text: >-
+    Software for a 6-wheel rocker-bogie rover built for the European Rover
+    Challenge: URDF model, sensor fusion, 3D mapping and autonomous waypoint navigation.
+  summary: >-
+    I gave our Mars rover the ability to know where it is in 3D and drive itself
+    through a series of waypoints. It now completes 5-point autonomous navigation
+    with under 10% position error.
+  tags: [ROS 2, URDF, EKF Sensor Fusion, RTAB-Map, Pure Pursuit, TEB, ros2_control]
+  facts:
+    - { label: Competition, value: European Rover Challenge }
+    - { label: Robot, value: "Aries Leapone, 6-wheel rocker-bogie" }
+    - { label: My role, value: "Founding member: software, electrical & communications (Nov 2024 to now)" }
+    - { label: Stack, value: "ROS 2, C++, Python, Gazebo" }
+  hero:
+    image: mars-rover-cover.jpg
+    caption: "Aries Leapone on the field at the European Rover Challenge"
+  hero2:   # second main video/photo, shown full width under the first
+    video: mars-rover-nav2d.mp4
+    image: mars-rover-nav2d-poster.jpg
+    caption: "Autonomous navigation through a series of waypoints with Nav2 and 2D localization, shown in RViz"
+  problem: >-
+    The European Rover Challenge asks student teams to field a Mars-analogue rover
+    that can, among other tasks, drive itself to a series of points on rough terrain.
+    There is no GPS, the ground is uneven, and wheels slip or lift off rocks. To drive
+    itself the rover needs an accurate model of its own body, a reliable estimate of
+    where it is, and a planner that turns goals into smooth, safe motion.
+  work:
+    - title: 1. Robot model (URDF) and simulation
+      text: >-
+        Built the URDF/xacro model of the 6-wheel rocker-bogie rover with meshes,
+        sensor frames and a full TF tree, plus Gazebo worlds (Mars Yard and others),
+        so the same software runs in simulation and on the real robot.
+    - title: 2. Drive control that tolerates slipping wheels
+      text: >-
+        Wrote a custom `ros2_control` controller in C++ for the ODrive S1 motor
+        drivers on CAN. Unlike the standard controller, it estimates motion from the
+        **median** wheel speed on each side, so one slipping or lifted wheel does not
+        corrupt odometry. It also detects slipping wheels from motor torque and speed,
+        drops them from the estimate and reduces their command.
+    - title: 3. 3D localization
+      text: >-
+        Fused wheel odometry and IMU in an Extended Kalman Filter (robot_localization)
+        to estimate the full 3D pose. On top of that, an RGB-D camera feeds RTAB-Map to
+        build a 3D point-cloud map, which the rover later uses to localize itself by
+        scan matching.
+    - title: 4. Autonomous navigation
+      text: |-
+        - **Pure Pursuit**: a geometric path tracker that steers toward a look-ahead point on the path. Simple, predictable and good for smooth, open terrain.
+        - **TEB (Timed Elastic Band)**: an optimization-based local planner that bends the path around obstacles while respecting the rover's speed and acceleration limits.
+  results:
+    - { value: 5 / 5, label: waypoints reached autonomously }
+    - { value: "< 10%", label: position error }
+    - { value: 6 wheels, label: slip-tolerant odometry from median wheel speed }
+  learned: |
+    - **ROS 2 fundamentals:** nodes, publishers and subscribers, interfaces and
+      services, with RViz and PlotJuggler for visualizing and debugging data.
+    - **Robot modeling and simulation:** URDF and the TF tree, Gazebo worlds and
+      the physics engine behind the simulation.
+    - **Navigation:** Nav2, path planning and autonomous navigation.
+    - **Hardware control:** the ROS 2 hardware control interface. I built a custom
+      `rover_diff_drive` controller on top of the ODrive ROS 2 hardware interface,
+      which uses the **median** wheel speed and detects wheel slip.
+    - **Sensor fusion and calibration:** EKF and diff-drive controller calibration,
+      tuning the process noise covariance matrix, and calibrating the IMU to reduce
+      noise in its data. Fused wheel odometry and IMU on the real rover, and IMU,
+      wheel encoders and a 3D lidar in simulation.
+    - **Localization:** the real rover currently runs 2D localization. In
+      simulation, 3D localization from the wheel encoders and IMU is finished.
+    - **Embedded and wireless:** micro-ROS agent on an ESP32, and ROS 2 DDS for
+      wireless communication.
+    - **Long-range communication:** built a pipeline over AirMAX links that streams
+      RGB-D data from 2 depth cameras, 2 webcam video feeds and pose estimation
+      data over distances of up to 1 km.
+  gallery:   # an entry can be an image, or a video with an image as its poster
+    - { image: mars-rover-photo.jpg, caption: "The rover with its arm, on the Hochschule Schmalkalden campus" }
+    - { video: mars-rover-imu.mp4, image: mars-rover-imu-poster.jpg, caption: "Live IMU on an ESP32 running micro-ROS: turning the sensor (yaw) turns the rover model in RViz" }
+    - { image: mars-rover-hero.jpg, caption: The rover in Gazebo on a simulated Mars Yard terrain }
+    - { image: mars-rover-urdf.jpg, caption: URDF model of the rover in RViz }
+    - { image: mars-rover-tf.jpg, caption: "Full TF tree: every sensor and wheel frame" }
+  code:
+    - { name: Mars-rover workspace, url: "https://github.com/ronoroa-2000/Mars-rover" }
+    - { name: rover_diff_controller, url: "https://github.com/ronoroa-2000/rover_diff_controller" }
+
+- slug: rover-diff-controller
+  short_title: Diff Drive Controller      # name on the book spine
+  title: "Custom ROS 2 Differential-Drive Controller for a 6-Wheel Rover"
+  card_text: >-
+    A ros2_control controller in C++ that keeps the rover's odometry correct even when
+    a wheel slips or lifts off the ground.
+  summary: >-
+    I wrote my own ros2_control differential-drive controller in C++ for our 6-wheel
+    rocker-bogie Mars rover. It estimates motion from the median wheel speed on each side,
+    so one slipping, lifted or faulty wheel cannot corrupt the odometry.
+  tags: [ROS 2, ros2_control, C++, Odometry, Kinematics, ODrive]
+  facts:
+    - { label: Type, value: "ros2_control controller plugin" }
+    - { label: Robot, value: "6-wheel rocker-bogie Mars rover (N wheels per side supported)" }
+    - { label: Hardware, value: "ODrive S1 motor drivers, also works in Gazebo" }
+    - { label: Stack, value: "ROS 2 Jazzy, C++, pluginlib" }
+  hero:
+    image: rover-diff-diagram.png
+    caption: "How the median works: a wheel spinning at 3× speed shifts the mean by 64%, but not the median (example values)"
+  problem: >-
+    The stock ROS 2 diff_drive_controller averages the wheels on each side. On a rover
+    driving over rocks, one wheel often slips or lifts off the ground and spins freely,
+    and that single wheel drags the average and corrupts the odometry. The stock
+    controller also has no way to notice a slipping wheel.
+  work:
+    - title: 1. Median odometry instead of the mean
+      text: >-
+        For each side the controller takes the **median** of the wheel velocities, so it
+        ignores one bad wheel out of three. It is computed with std::nth_element on a
+        preallocated buffer, so the real-time update loop never allocates memory. The
+        body velocity comes from v = (vR + vL) / 2 and ω = (vR − vL) / track width, and
+        the pose is integrated with the midpoint rule (2nd-order Runge-Kutta).
+    - title: 2. Slip and lifted-wheel detection
+      text: >-
+        Optionally, each wheel's torque (from the ODrive) and speed are compared with the
+        median of its side. A wheel with almost no torque (lifted) or spinning much
+        faster than the others (lost traction) is flagged after a short debounce time.
+        A flagged wheel is dropped from the odometry, its command is scaled down, and a
+        per-wheel flag is published on a ROS topic.
+    - title: 3. Command path and safety limits
+      text: >-
+        Turns velocity commands into one wheel speed per side using the rover's
+        kinematics, with separate limits on speed and acceleration. If commands stop
+        arriving, for example when the teleop link drops, the rover ramps down to a stop.
+    - title: 4. Calibration
+      text: >-
+        Separate left and right wheel-radius multipliers and a track-width multiplier
+        correct for skid-steer scrub. They are calibrated from a straight run of known
+        length and an in-place rotation measured with the IMU.
+  results:
+    - { value: "1 of 3", label: "wheels per side can slip or lift without corrupting odometry" }
+    - { value: "100 Hz", label: "control and odometry update rate" }
+    - { value: "0", label: "memory allocations inside the real-time update loop" }
+  results_text: >-
+    The controller runs on the rover in simulation (Gazebo) and is built for the real
+    rover's ODrive S1 drivers. Slip detection still has to be tuned and verified on the
+    physical rover.
+  learned: >-
+    How ros2_control controllers work from the inside: the plugin interface, command and
+    state interfaces, and writing real-time-safe C++. I also learned why robust
+    statistics like the median matter when real sensors and wheels misbehave.
+  gallery:
+    - { image: mars-rover-sim.jpg, caption: "The rover in Gazebo, where the controller drives all six wheels" }
+  code:
+    - { name: rover_diff_controller, url: "https://github.com/ronoroa-2000/rover_diff_controller" }
+
+- slug: adas-bot
+  short_title: ADAS Bot          # name on the book spine
+  title: "ADAS Bot: Test Platform for Autonomous Navigation (Work in Progress)"
+  card_text: >-
+    A mini project, still in progress: a small differential-drive robot in ROS 2 where
+    I build and test autonomous navigation before porting it to the Mars rover.
+  summary: >-
+    A mini learning project and test platform, still in progress. On this small
+    two-wheeled robot I build the basics of autonomous navigation first, then scale
+    them up and port them to the Mars rover.
+  tags: [ROS 2, Nav2, TF, URDF, ros2_control, Odometry, IMU, Gazebo]
+  facts:
+    - { label: Type, value: "Mini project" }
+    - { label: Status, value: "Work in progress" }
+    - { label: Purpose, value: "Test platform for the Mars rover's navigation" }
+    - { label: Stack, value: "ROS 2, Nav2, Python, C++, Gazebo" }
+  hero:
+    image: adas-bot-front.jpg
+    caption: The real ADAS bot (work in progress)
+  problem: >-
+    Developing autonomous navigation directly on a large rover is slow and risky. A
+    small, cheap robot is a safe place to learn the fundamentals and try ideas first,
+    then scale them up and port the working parts to the Mars rover.
+  work:
+    - title: 1. Robot model
+      text: >-
+        Modeled the robot in URDF/xacro from CAD meshes: chassis, two driven wheels,
+        front and rear casters and an IMU, with Gazebo and ros2_control descriptions.
+    - title: 2. Kinematics and odometry
+      text: >-
+        Wrote my own differential-drive controller in Python: it converts velocity
+        commands into wheel speeds and integrates wheel encoder readings into the
+        robot's position and heading, published as odometry and TF.
+    - title: 3. Encoder + IMU localization and Nav2
+      text: >-
+        Combined wheel encoders and the IMU for localization, and learned the Nav2
+        architecture and TF concepts by running the full navigation stack in
+        simulation.
+    - title: 4. Teleoperation and tooling
+      text: >-
+        Added joystick control and custom ROS 2 services, for example a service that
+        returns the transform between any two frames.
+    - title: 5. Next phase
+      text: >-
+        Add an **RPLIDAR A1** 2D lidar and a camera for **active SLAM**, and go beyond
+        obstacle detection to obstacle **classification**. What works here will then
+        be scaled up and ported to the Mars rover.
+  results_text: >-
+    Working today: the robot model, my own differential-drive odometry, encoder + IMU
+    localization and the Nav2 stack in simulation. Lidar, camera and active SLAM are
+    the next phase.
+  learned: |
+    - **Localization basics:** fusing wheel encoders and an IMU.
+    - **Nav2:** how the ROS 2 navigation stack is put together, learned hands-on in
+      simulation.
+    - **TF:** coordinate frames and transforms, and how they tie a robot together.
+  gallery:   # an entry can be an image, or a video with an image as its poster
+    - { image: adas-bot-side.jpg, caption: "Side view: stacked plates with the electronics in between" }
+  code:
+    - { name: ADASbot workspace, url: "https://github.com/ronoroa-2000/ADASbot" }
+
+- slug: robot-arm
+  short_title: Robot Arm Stack          # name on the book spine
+  title: "Robot Arm: Learning the Full Control Stack"
+  card_text: >-
+    A beginner project: a simple 3-DoF planar arm in ROS 2 and Python that picks and
+    places objects in Gazebo, with a multithreaded PyQt GUI.
+  summary: >-
+    A beginner project to learn how a robot arm really works. I kept the arm simple, a
+    3-DoF planar arm, and built every layer myself in ROS 2 and Python: motion
+    planning, the controller and a multithreaded PyQt operator GUI.
+  tags: [ROS 2, Python, PyQt5, pyqtgraph, Multithreading, Trajectory Planning, Gazebo]
+  facts:
+    - { label: Type, value: "Beginner learning project" }
+    - { label: Arm, value: "3-DoF planar + gripper" }
+    - { label: Control loop, value: 50 Hz }
+    - { label: Stack, value: "ROS 2 Jazzy, Python, Gazebo, PyQt5" }
+  hero:
+    video: robot-arm-demo.mp4
+    image: robot-arm-poster.jpg
+    caption: Pick and place in Gazebo with the live control GUI (sped-up excerpt)
+  hero2:   # second main video/photo, shown full width under the first
+    video: robot-arm-gui.mp4
+    image: robot-arm-gui-poster.jpg
+    caption: "Full run: the PyQt control GUI with live joint plots and trajectory view, next to the arm in RViz"
+  problem: >-
+    The main goal was to get a first, hands-on understanding of how a robot arm works,
+    so the system is deliberately simple. The task: make a 3-joint planar arm with a two-finger gripper pick a cylinder off a table
+    and place it elsewhere, with real physics in Gazebo. Sending raw joint angles makes
+    an arm jerk, overshoot and lag, so the arm needs smooth, time-limited motion and
+    closed-loop tracking, plus an operator interface that stays responsive while
+    plotting live data.
+  work:
+    - title: 1. Trajectory planning
+      text: >-
+        Each joint follows a **trapezoidal velocity profile**: it accelerates, cruises
+        and decelerates to stop exactly on target, with all joints synchronized. For
+        approach and retreat the gripper moves in a straight line using inverse
+        kinematics. Safety checks keep the arm inside joint limits and above the table.
+    - title: 2. Control stack
+      text: >-
+        A 50 Hz loop runs the pick-and-place sequence (approach, grip, retreat,
+        approach, release, retreat). A PID controller plus velocity feedforward closes
+        the gap between where the arm should be and where Gazebo says it is. Hardware
+        sits behind a swappable backend, so a real motor driver is one more class.
+        Everything is exposed as ROS 2 actions with feedback and cancel.
+    - title: 3. Multithreaded GUI
+      text: >-
+        A PyQt5/pyqtgraph app shows live joint plots, tracking error, the arm and its
+        path, with Move / Pick / Place / Cancel buttons. Qt runs on the main thread and
+        ROS on a second one; they talk only through Qt signals and a thread-safe queue,
+        so the GUI redraws at about 30 fps and never freezes.
+    - title: 4. Future scope
+      text: >-
+        Integrate **MoveIt 2** for motion planning, collision checking and support for
+        arms with more joints, building on the controller and GUI from this project.
+  results:
+    - { value: 4× lower, label: "tracking error with PID vs plain position control (joint 1: 0.050 → 0.013 rad RMS)" }
+    - { value: ~0.1 m, label: placement accuracy at the target }
+    - { value: ~30 fps, label: "live GUI, 50 Hz control loop" }
+  learned: >-
+    How a robot arm works from the ground up: trajectories, kinematics, closed-loop
+    control and keeping a GUI responsive with multithreading. One concrete lesson:
+    running the controller on simulation time mattered: without it, a slow simulation
+    let the arm fall behind its plan and knock the object off the table.
+  gallery: []
+  code:
+    - { name: Source code and full demo video, url: "https://github.com/ronoroa-2000/kineshia-ros2-arm-task" }
+
+- slug: voron-printer
+  short_title: Voron 2.4 Thesis          # name on the book spine
+  title: "Bachelor's Thesis: Building and Tuning a Large-Format Voron 2.4"
+  card_text: >-
+    A large Voron 2.4 3D printer with a 400 × 400 × 400 mm build volume, built and
+    tuned to print engineering plastics.
+  summary: >-
+    For my bachelor's thesis I built a large Voron 2.4 3D printer and tuned it to
+    print engineering plastics that warp or crack on ordinary printers.
+  tags: [Voron 2.4, Klipper, Input Shaping, Printer Calibration, Mechanical Design, CAD]
+  facts:
+    - { label: Type, value: Bachelor's thesis }
+    - { label: Build volume, value: "400 × 400 × 400 mm" }
+    - { label: University, value: "Savitribai Phule Pune University" }
+    - { label: Year, value: "2023" }
+  hero:
+    image: voron-upgraded.jpg
+    caption: "The upgraded printer: Voron BFI front idlers and an XOL Mantis toolhead"
+  problem: >-
+    Industrial plastics such as ABS, ASA and PA12 (nylon) shrink as they cool,
+    which makes large parts warp and crack. Printing them reliably needs an enclosed
+    printer that holds a stable temperature. Commercial large-format printers like
+    that are expensive, so the goal was to build one from the open-source Voron 2.4
+    design, scale it up and tune it.
+  work:
+    - title: 1. Scaling the Voron 2.4 to 400 mm
+      text: >-
+        The frame design itself barely had to change: going to a 400 × 400 × 400 mm
+        volume mainly meant longer aluminum extrusions and longer linear guide rails.
+    - title: 2. Electronics and firmware
+      text: >-
+        A BTT Octopus V2 mainboard with a Raspberry Pi 4B as the host, running the
+        Klipper firmware.
+    - title: 3. Tuning and calibration
+      text: >-
+        Most of the work was tuning. I used an ADXL345 accelerometer to measure
+        resonances for **input shaping**, calibrated **flow** and **pressure advance**,
+        and worked out and optimized the right print speeds in the slicer.
+    - title: 4. Upgrades after the stock build
+      text: >-
+        Swapped the front idlers for Voron BFI idlers, for better belt tensioning and a
+        more compact shape. Fitted a new XOL Mantis toolhead, which has better cooling and
+        less weight, with a Bambu Lab hotend for faster printing and a toolhead PCB.
+  results:
+    - { value: 400³ mm, label: build volume }
+    - { value: "50 °C", label: stable chamber temperature }
+    - { value: "6 materials", label: "printed successfully: PLA, ABS, ASA, TPU, PLA-CF and PA12" }
+    - { value: "0.01 mm", label: part accuracy }
+  learned: |
+    - **Embedded Linux:** Raspberry Pi, the Linux terminal, SSH and debugging over
+      SSH, and local host systems.
+    - **Firmware:** building and configuring firmware for a 3D printer, including
+      resonance compensation.
+    - **Power and wiring:** the basics of power electronics for the machine's power
+      architecture, and clean wire management.
+    - **Motion systems:** CNC motion systems and 3D printer kinematics such as
+      Delta, Cartesian and CoreXY.
+    - **Design for manufacturing:** designing parts with 3D printing in mind as the
+      way they will be made, and printing them for the best mechanical strength and
+      accuracy.
+  gallery:   # an entry can be an image, or a video with an image as its poster
+    - { video: voron-upgraded-printing.mp4, image: voron-upgraded-printing-poster.jpg, caption: The upgraded printer running }
+    - { image: voron-electronics-bay.jpg, caption: The electronics bay }
+    - { video: voron-stock-homing.mp4, image: voron-stock-homing-poster.jpg, caption: "The printer in its stock form, homing" }
+  code: []
+
+- slug: rover-wheel
+  short_title: 3D-Printed Wheels          # name on the book spine
+  title: "Two 3D-Printed Wheel Designs for the Mars Rover"
+  card_text: >-
+    Two 3D-printed wheels for the same ODrive Botwheel motor: a one-piece TPU tire
+    with two infill zones, and a modular ABS rim with a swappable TPU tread.
+  summary: >-
+    For our HSM Aries Leapone Mars rover I designed two completely different wheels
+    around the same ODrive Botwheel motor, to find out which design philosophy works
+    better on rough terrain.
+  tags: [3D Printing, TPU, ABS, Mechanical Design, Autodesk Fusion, Infill Design]
+  facts:
+    - { label: Robot, value: "HSM Aries Leapone Mars rover" }
+    - { label: Motor, value: "ODrive Botwheel (hub motor)" }
+    - { label: Materials, value: "TPU tire, ABS rim" }
+    - { label: CAD, value: "Autodesk Fusion" }
+  hero:
+    image: wheel-v1-printed.jpg
+    caption: "Version 1: single-piece TPU tire on the ODrive Botwheel motor"
+  problem: >-
+    Every design decision is a trade-off. A rover wheel has to grip loose outdoor
+    terrain and absorb impacts, but too much grip punishes a rocker-bogie rover every
+    time it skid-steers. It also has to be printable and easy to service. I wasn't sure
+    which design philosophy would win, so I built both.
+  work:
+    - title: "1. Version 1: one-piece TPU tire with two infill patterns"
+      text: >-
+        A single TPU part printed with **two infill patterns** inside it: stiffer
+        **hex** infill at the shoulders, where the side loads hit, and softer
+        **gyroid** infill through the middle for impact absorption. This mimics how
+        a real tire is stiff at the sidewalls and compliant in the tread. It grips
+        outdoor terrain very well, but that same grip loads the rocker-bogie hard
+        whenever the rover skid-steers.
+    - title: "2. Version 2: modular rim and swappable tread"
+      text: >-
+        A rigid ABS rim printed in two halves, plus a swappable TPU tread ring. It is
+        easier to build and the tread pattern can be changed to match the terrain. The
+        trade-off is less traction and about 10 hours of print time per assembly.
+    - title: 3. Choosing between them
+      text: >-
+        There is no single winner. The right wheel depends on the mission profile:
+        soft terrain or hard, one-shot deployment or serviceable in the field. A
+        deformation-under-load test is the next step.
+  results:
+    - { value: "2 designs", label: "built and compared on the same ODrive Botwheel motor" }
+    - { value: "2 infill zones", label: "in one TPU part: hex at the shoulders, gyroid in the middle" }
+    - { value: "~10 h", label: "print time per modular (version 2) wheel assembly" }
+  learned: >-
+    "Best" only exists once you commit to a mission profile. Infill is a design tool,
+    not just a slicer setting: by changing the pattern inside one part I could tune
+    stiffness where the loads actually are.
+  gallery:   # an entry can be an image, or a video with an image as its poster
+    - { image: wheel-v1-cad.jpg, caption: "Version 1 CAD: one-piece TPU tire (Autodesk Fusion)" }
+    - { image: wheel-v2-printed.jpg, caption: "Version 2 printed: orange ABS rim with black TPU tread ring" }
+    - { image: wheel-v2-cad.jpg, caption: "Version 2 CAD: two-part rim and tread around the ODrive Botwheel" }
+  code: []
+
+- slug: esp-rover
+  short_title: ESP32 Track Rover          # name on the book spine
+  title: "ESP32 Belt-Drive Rover: Embedded Basics (Mini Project)"
+  card_text: >-
+    A mini project: a fully 3D-printed belt-drive (tracked) rover on an ESP32-C3 Mini,
+    driven with a Bluetooth gamepad and no ROS at all.
+  summary: >-
+    A small, fully 3D-printed tracked rover built on an ESP32-C3 Mini and driven with a
+    Bluetooth gamepad. It runs completely without ROS: the goal was to learn the basics
+    of embedded programming on a small, self-contained project.
+  tags: [ESP32, Embedded C/C++, Bluetooth, Motor Control, 3D Printing]
+  facts:
+    - { label: Type, value: "Mini project" }
+    - { label: Controller, value: "ESP32-C3 Mini" }
+    - { label: Drive, value: "Belt drive (tracks), 4 TT geared motors" }
+    - { label: Control, value: "Bluetooth gamepad, no ROS" }
+  hero:
+    image: esp-rover-1.jpg
+    caption: The fully 3D-printed belt-drive rover
+  problem: >-
+    Before working on larger ROS robots, I wanted to understand what happens at the
+    lowest level: a microcontroller reading inputs and driving motors directly, with
+    no framework in between.
+  work:
+    - title: 1. Fully 3D-printed chassis and tracks
+      text: >-
+        Designed and printed the whole rover, including the chassis and the belt-drive
+        track links.
+    - title: 2. Electronics
+      text: >-
+        An ESP32-C3 Mini drives 4 TT geared motors through a DRV8833 motor driver. A
+        5.5 V battery pack powers the ESP32, and a 9 V battery powers the motors for
+        test runs.
+    - title: 3. Bluetooth control without ROS
+      text: >-
+        Paired an aftermarket Bluetooth gamepad directly with the ESP32 and mapped its
+        sticks to motor commands, so the rover is driven like a remote-control tank.
+  results_text: >-
+    The rover drives and steers reliably from the Bluetooth gamepad, with all of its
+    logic running on the ESP32 itself.
+  learned: >-
+    The basics of embedded programming: talking to a motor driver, powering a
+    microcontroller and motors from separate supplies, and pairing a Bluetooth
+    controller directly with a microcontroller.
+  gallery:   # an entry can be an image, or a video with an image as its poster
+    - { image: esp-rover-2.jpg, caption: "Top view: ESP32, DRV8833 driver and battery inside the printed chassis" }
+  code: []

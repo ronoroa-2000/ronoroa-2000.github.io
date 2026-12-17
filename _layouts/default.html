@@ -1,0 +1,25 @@
+{%- assign me = site.data.profile -%}
+{%- if page.slug -%}{%- assign proj = site.data.projects | where: "slug", page.slug | first -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if proj %}{{ proj.title }} | {{ me.name }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="claude:search" content="Personal robotics portfolio website on a black background with a falling-blocks puzzle theme and a narrow pixel headline font: pieces drop and stack in a playfield beside the intro. Project grid and one page per project: Mars rover, ADAS bot, robot arm control stack and a large 3D printer.">
+<meta name="description" content="{% if proj %}{{ proj.summary | strip_html | escape }}{% else %}{{ me.hero.lead | strip_html | remove: '[[' | remove: ']]' | escape }}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Handjet:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}"><span class="mini"><i class="block" style="--c:var(--b1)"></i><i class="block" style="--c:var(--b2)"></i><i class="block" style="--c:var(--b3)"></i><i class="block" style="--c:var(--b4)"></i></span>{{ me.name }}</a>
+  <nav class="nav"><a href="{{ '/#projects' | relative_url }}">Projects</a><a href="{{ '/#certifications' | relative_url }}">Certifications</a><a href="{{ '/#about' | relative_url }}">About</a><a href="{{ '/#contact' | relative_url }}">Contact</a></nav>
+</div></header>
+{{ content }}
+<footer class="site-footer"><div class="wrap">© {{ site.time | date: "%Y" }} {{ me.name }} · {{ me.role }}</div></footer>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

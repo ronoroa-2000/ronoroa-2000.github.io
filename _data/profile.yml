@@ -1,0 +1,77 @@
+# ============================================================
+#  YOUR PROFILE: everything on the home page except projects.
+#  Edit the text after the colons. Keep the indentation.
+#  Text in [[double brackets]] shows up highlighted yellow
+#  as a reminder that it still needs your real details.
+#  You can use **bold**, *italic* and [links](https://...) .
+# ============================================================
+
+name: Vighnesh Deshmukh
+role: Robotics & Mechatronics Engineer        # shown in the footer
+
+hero:
+  eyebrow: Robotics · Autonomous Systems · Mechatronics
+  headline: "Hi, I'm Vighnesh.<br>I build robots that move on their own."
+  lead: >-
+    I'm a Mechatronics & Robotics master's student at Hochschule Schmalkalden in
+    Germany and a founding member of our Mars rover team, and I'm deeply
+    interested in robotics. My projects range from fully autonomous ROS 2
+    platforms to hands-on embedded robotics code.
+  primary_button: See my projects
+  cv_button: Download CV
+  cv_file: cv.pdf          # upload your CV as cv.pdf in the main folder
+
+skills:
+  - ROS 2
+  - C++
+  - Python
+  - Autonomous Navigation
+  - Sensor Fusion / EKF
+  - URDF
+  - ros2_control
+  - Gazebo
+  - PyQt
+  - Trajectory Planning
+  - Mechanical Design
+  - 3D Printing
+
+projects_section:
+  heading: Projects
+  intro: >-
+    Each project has its own page with the problem, what I did and the results.
+    Every page can also be saved as a one-click PDF.
+
+about:
+  heading: About me
+  text: >-
+    I'm a Mechatronics & Robotics master's student (M.Eng.) at Hochschule Schmalkalden
+    in Germany, with a bachelor's degree in Mechanical Engineering (Electromobility).
+    I like working hands-on across the whole robot: ROS 2 software, sensor fusion,
+    embedded electronics and the mechanical parts.
+
+
+    As a founding member of the **HSM Aries Leapone** Mars rover team for the European
+    Rover Challenge, I build the rover's control, localization and communications.
+    I also work as a student assistant in the university's Additive Manufacturing Lab,
+    and before my master's I spent a year in R&D at Fleetguard Filters, designing test
+    rigs and validating filtration products.
+
+
+    I'm looking for a **robotics internship or working-student role in Germany**.
+  # short facts shown next to the text
+  facts:
+    - { label: Studying, value: "M.Eng. Mechatronics & Robotics, Hochschule Schmalkalden (2024 to now)" }
+    - { label: "Bachelor’s", value: "B.E. Mechanical Engineering (Electromobility), SPPU, India, CGPA 8.9/10" }
+    - { label: Experience, value: "Mars rover team (ERC), HiWi in Additive Manufacturing Lab, R&D trainee at Fleetguard Filters" }
+    - { label: Languages, value: "English C1, German B1, Marathi and Hindi native" }
+
+contact:
+  heading: Contact
+  email: vighneshdeshmukh66@gmail.com
+  linkedin: https://www.linkedin.com/in/vighneshdes2211/
+  github: https://github.com/ronoroa-2000
+  location: Schmalkalden, Germany
+
+certifications_section:
+  heading: My certifications
+  intro: Competition certificates, a publication, and courses I've completed.

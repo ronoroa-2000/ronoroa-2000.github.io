@@ -1,0 +1,3 @@
+{%- comment -%} Turns YAML text into HTML: markdown, plus [[...]] -> yellow placeholder. Use inline=true for short values. {%- endcomment -%}
+{%- assign t = include.t | default: "" | markdownify | replace: "[[", '<span class="todo">' | replace: "]]", "</span>" -%}
+{%- if include.inline -%}{{ t | remove: "<p>" | remove: "</p>" | strip }}{%- else -%}{{ t }}{%- endif -%}
